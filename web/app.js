@@ -67,8 +67,8 @@ function render(r) {
   for(const [id,rows,key,label] of [['favourite-table',r.favourites,'favourites','Favourites'],['play-table',r.plays,'plays','Playcount']]) table(id,['Beatmap','Mapper',label],rows,x=>td(`<a class="track" href="https://osu.ppy.sh/beatmapsets/${Number(x.id)}" target="_blank" rel="noopener"><img class="cover" src="https://assets.ppy.sh/beatmaps/${Number(x.id)}/covers/list@2x.jpg" alt="" loading="lazy"><span><b>${esc(x.title)}</b><small>${esc(x.artist)}</small></span></a>`)+td(`<a href="https://osu.ppy.sh/users/${Number(x.mapperId)}" target="_blank" rel="noopener">${esc(x.mapper)}</a>`)+td(`<span class="number">${fmt(x[key])}</span>`),6);
   table('songs',['Title / Artist','Beatmapsets'],r.songs,x=>td(`<span class="song">${esc(x.name)}<small>${esc(x.artist)}</small></span>`)+td(fmt(x.count)));
   table('artists',['Artist','Beatmapsets'],r.artists,x=>td(esc(x.name))+td(fmt(x.count)));
-  table('guests',['Mapper','Beatmaps','Playcount'],r.guests,x=>td(profile(x.id,x.name))+td(fmt(x.count))+td(fmt(x.plays)),5);
-  table('hosts',['Mapper','Beatmapsets','Beatmaps','Playcount'],r.hosts,x=>td(profile(x.id,x.name))+td(fmt(x.count))+td(fmt(x.difficulties))+td(fmt(x.plays)),5);
+  table('guests',['Mapper','Beatmaps','Playcount'],r.guests,x=>td(profile(x.id,x.name))+td(fmt(x.count))+td(fmt(x.plays)),10);
+  table('hosts',['Mapper','Beatmapsets','Beatmaps','Playcount'],r.hosts,x=>td(profile(x.id,x.name))+td(fmt(x.count))+td(fmt(x.difficulties))+td(fmt(x.plays)),10);
   const country=$('country'), value=country.value;
   country.innerHTML='<option value="">All countries</option>'+r.countriesAvailable.map(c=>`<option value="${esc(c)}">${esc(countryName(c))}</option>`).join('');country.value=value;
   $('notice').textContent = o.sets ? '' : 'No matching beatmapsets. Adjust the filters or select Reset.';
