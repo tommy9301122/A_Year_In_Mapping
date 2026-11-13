@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>經典圓規</title>
+  <rect x="0" y="0" width="32" height="32" rx="8" fill="#171b21"/>
+  <path d="M 15.15 5.5 L 15.15 10.1" fill="none" stroke="#fff3fa" stroke-width="2.65" stroke-linecap="round"/>
+  <polygon points="13.7,9.2 16.4,10.45 9.3,23.65 5.9,27 6.45,22.6" fill="#fff3fa"/>
+  <polygon points="13.7,10.45 16.4,9.2 23.85,22.6 24.4,27 21,23.65" fill="#fff3fa"/>
+  <path d="M 10.05 18.75 L 20.3 18.75" fill="none" stroke="#fff3fa" stroke-width="2.85" stroke-linecap="round"/>
+  <circle cx="15.15" cy="10.05" r="3.45" fill="#fff3fa"/>
+  <circle cx="15.15" cy="10.05" r="1.22" fill="#171b21"/>
+  <circle cx="24" cy="9" r="2.65" fill="#ff66aa"/>
+</svg>

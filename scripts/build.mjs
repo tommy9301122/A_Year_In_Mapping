@@ -1,7 +1,12 @@
 import {readFile, mkdir, writeFile, copyFile} from 'node:fs/promises';
 const snapshot = JSON.parse(await readFile('data/snapshot.json', 'utf8'));
 const assets = {};
-for (const [path, file, type] of [['/', 'index.html', 'text/html'], ['/app.js', 'app.js', 'text/javascript'], ['/style.css', 'style.css', 'text/css']]) {
+for (const [path, file, type] of [
+  ['/', 'index.html', 'text/html'],
+  ['/app.js', 'app.js', 'text/javascript'],
+  ['/style.css', 'style.css', 'text/css'],
+  ['/favicon.svg', 'favicon.svg', 'image/svg+xml'],
+]) {
   assets[path] = {body: await readFile(`web/${file}`, 'utf8'), type: `${type}; charset=utf-8`};
 }
 let analytics = await readFile('server/analytics.mjs', 'utf8');
