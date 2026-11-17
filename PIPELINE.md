@@ -2,23 +2,23 @@
 
 此流程產生與舊 notebook 相同欄位的難度表、圖集表，供既有 Looker Studio dashboard 匯入。已解析連結並確認 dashboard 標題為 A Year In Mapping 2025，但本次環境無法檢視圖表與資料源設定。因此相容性依原 notebook 的 CSV schema 核對；尚未驗證 dashboard 的計算欄位或連線設定。
 
-## 本次結果：2026-01-01 至 2026-10-23
+## 本次結果：2026-01-01 至 2026-11-18
 
 | 指標 | 結果 |
 | --- | ---: |
-| 難度 | 22,217 |
-| 不重複圖集 | 6,004 |
-| 圖集 × 模式列數 | 6,140 |
-| 圖集主創 | 1,898 |
-| 難度主要作者 | 2,844 |
-| 2026 新主創 | 343 |
+| 難度 | 24,168 |
+| 不重複圖集 | 6,547 |
+| 圖集 × 模式列數 | 6,712 |
+| 圖集主創 | 1,980 |
+| 難度主要作者 | 2,941 |
+| 2026 新主創 | 367 |
 | 新人身分未知 | 3 |
-| 未回傳主創個人資料 | 9 人 |
-| 未回傳難度作者個人資料 | 21 人 |
+| 未回傳主創個人資料 | 9 |
+| 未回傳難度作者個人資料 | 21 |
 
-以 UTC `approved_date` 計，本次納入的最早時間為 2026-01-01 00:42:23，最晚為 2026-10-23 11:43:47。來源回應擷取於台北時間 2026-10-23 23:15 至 23:40 之間；日期清單本身在 23:16 取得。10 月 23 日 UTC 尚未結束，並非當日最終版。
+以 UTC `approved_date` 計，本次納入的最早時間為 2026-01-01 00:42:23，最晚為 2026-11-17 17:42:59。來源回應擷取於台北時間 2026-11-18 01:49 至 2026-11-18 02:14。最後一天尚未結束，僅涵蓋擷取時已公布資料，並非當日或全年最終版。
 
-9 項回歸測試通過；整理版 notebook 已完整執行並保留結果，使用快取重跑約 19 秒。與原分類對照相比，9,027 個難度的曲風、89 個難度的語言獲得修正。作者查詢由逐張 22,217 次降為 445 批；前兩年資料另外證明 1,314 位主創已有舊作，剩餘 584 位才逐人查完整歷史。詳細機器可讀統計與檔案雜湊見輸出目錄的 `manifest.json`。
+本次使用 `--refresh` 重新擷取全部來源，更新圖譜清單、主要作者、個人資料與新人判定。難度、圖集 × 模式、日期、分類與遊玩次數對帳驗證通過；詳細擷取時間、統計與檔案雜湊見本次輸出目錄的 `manifest.json`。
 
 ## 憑證
 
@@ -38,7 +38,7 @@
 
 ```powershell
 python -m pip install -r requirements.txt
-python ayim_pipeline.py --start 2026-01-01 --end 2026-10-23
+python ayim_pipeline.py --start 2026-01-01 --end 2026-11-18
 ```
 
 或直接開啟 `ayim_2026.ipynb` 從上往下執行。核心邏輯集中在 `ayim_pipeline.py`，notebook 僅保留參數、呼叫及資料預覽。舊版流程另存為 `ayim_2026.original_sanitized.ipynb`，憑證已替換為標記、outputs 已清除，不可直接當成可執行版本。
@@ -46,7 +46,7 @@ python ayim_pipeline.py --start 2026-01-01 --end 2026-10-23
 每個成功 API 回應會立即儲存於 `.cache/responses.sqlite3`，預設重用 24 小時內的快取。中斷時重新執行相同命令可續跑；要更新當天新增圖譜和計數，請加 `--refresh`（會重新抓全部資料）。不要同時跑多份 pipeline，因為 API 限速由單一執行程序管理。
 
 ```powershell
-python ayim_pipeline.py --start 2026-01-01 --end 2026-10-23 --refresh
+python ayim_pipeline.py --start 2026-01-01 --end 2026-11-18 --refresh
 python -m unittest -v test_ayim_pipeline.py
 ```
 
@@ -54,7 +54,7 @@ python -m unittest -v test_ayim_pipeline.py
 
 | 原流程 | 修正 |
 | --- | --- |
-| `approved_date <= '2026-10-23'` 的字串比較排除結束日時間 | 明確使用 `[開始日 00:00:00, 結束日隔天 00:00:00)`，UTC |
+| `approved_date <= '2026-11-18'` 的字串比較排除結束日時間 | 明確使用 `[開始日 00:00:00, 結束日隔天 00:00:00)`，UTC |
 | 分頁只保留年月日，可能重抓同一天甚至停不下來 | 保留秒級游標，重疊一秒、依 beatmap ID 去重；時間戳飽和或沒有前進時明確報錯 |
 | `new_mapper` 仍硬寫 2025，且只檢查前 100 個圖集 | 依參數年份判斷；確定出道年份前完整分頁，不假定 API 排序 |
 | 每個查詢重新建立 `Ossapi` | 共用一個 HTTP Session 和 OAuth token，到期自動更新 |
@@ -71,7 +71,7 @@ python -m unittest -v test_ayim_pipeline.py
 ## 資料定義與限制
 
 - **納入範圍**：原生四模式、狀態 Ranked（`1`）與 Loved（`4`），依 API v1 `approved_date` 篩選；與原 dashboard 範圍一致，不含 Qualified／Pending，也不額外加入轉換譜。
-- **日期**：API v1 的日期為 UTC。2026-01-01 至 2026-10-23 指 UTC 的這些日曆日期，並非台北時間。最後一天尚未結束時，只能取得執行時已公布資料。
+- **日期**：API v1 的日期為 UTC。2026-01-01 至 2026-11-18 指 UTC 的這些日曆日期，並非台北時間。最後一天尚未結束時，只能取得執行時已公布資料。
 - **new_mapper／is_new**：主創第一次擁有 Ranked／Approved 圖集的年份為指定年，跨所有模式合併判斷。只製作過 GD 或只有 Loved 的人，不因此成為 Ranked 新人。此定義沿用原 notebook 的主創口徑，修正年份與分頁；難度表 `is_new` 也是**圖集主創**的分類，不是每位 GD 作者的出道年份。
 - **主創與難度作者**：難度表 `creator_id` 是圖集主創，`gder_id` 是 API v2 beatmap 的主要 `user_id`；`gd = creator_id != gder_id`。現行 API 可有多位 owners，本輸出維持單一主要作者以相容既有 schema，不拆成多列。
 - **表粒度**：難度表每個 beatmap ID 一列；圖集表每個 `(beatmapset_id, mode)` 一列。多模式圖集在圖集表有多列，圖集數應使用 `COUNT_DISTINCT(beatmapset_id)`。
@@ -81,11 +81,11 @@ python -m unittest -v test_ayim_pipeline.py
 
 ## 輸出與檢查
 
-結果存於 `outputs/2026-01-01_2026-10-23/`：
+結果存於 `outputs/2026-01-01_2026-11-18/`：
 
-- `ayim2026_gd_20260101_20261023.csv`：難度表，原 schema 19 欄。
-- `ayim2026_20260101_20261023.csv`：圖集表，原 schema 15 欄。
-- `ayim_raw_20260101_20261023.csv`：原 API 欄位加整理及作者資料，供追查。
+- `ayim2026_gd_20260101_20261118.csv`：難度表，原 schema 19 欄。
+- `ayim2026_20260101_20261118.csv`：圖集表，原 schema 15 欄。
+- `ayim_raw_20260101_20261118.csv`：原 API 欄位加整理及作者資料，供追查。
 - `source_beatmaps.json`：本次日期範圍原始 API v1 回應（去重及篩選後）。
 - `mapper_new_status.json`：每位主創的新 mapper 判定。
 - `manifest.json`：擷取時間、列數、缺值統計、輸出 SHA-256、API 請求數與驗證狀態。
