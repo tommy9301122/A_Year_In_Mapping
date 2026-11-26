@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171b21"><title>Year in review · A Year In Mapping</title>
+  <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/recap.css"><script src="/recap.js" defer></script>
+</head>
+<body class="recap-page">
+  <header class="recap-header"><a class="recap-brand" href="/">A Year In Mapping</a><a class="return-link" href="/">Back to statistics</a></header>
+  <main class="recap-main">
+    <p id="recap-message" role="status"></p>
+    <div id="story" hidden>
+      <div class="story-progress" id="progress" aria-hidden="true"></div>
+      <article id="story-card" aria-live="polite" aria-atomic="true" tabindex="-1"></article>
+      <div class="story-controls">
+        <button type="button" id="previous">Previous</button>
+        <span id="position"></span>
+        <button type="button" id="next">Next</button>
+      </div>
+      <div class="share-actions" id="share-actions" hidden>
+        <a id="save-card" download>Save image</a><a id="share-x" target="_blank" rel="noopener noreferrer">Open X draft</a>
+        <small>Attach the saved image or your screenshot to the post.</small>
+      </div>
+    </div>
+    <button type="button" id="recap-retry" hidden>Try again</button>
+  </main>
+</body></html>

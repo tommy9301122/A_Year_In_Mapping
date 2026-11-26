@@ -1,20 +1,20 @@
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
+import {loadAssets} from './assets.mjs';
 import {createHandler} from '../server/handler.mjs';
+
 const snapshot = JSON.parse(await readFile(new URL('../data/snapshot.json', import.meta.url), 'utf8'));
+const port = Number(process.env.PORT || 4173);
+const origin = 'http://127.0.0.1:' + port;
+const env = {...process.env, OSU_REDIRECT_URI:process.env.OSU_REDIRECT_URI || origin + '/auth/osu/callback'};
 const server = createServer(async (req, res) => {
   try {
-    const assets = {};
-    for (const [path, file, type] of [
-      ['/', 'index.html', 'text/html'],
-      ['/app.js', 'app.js', 'text/javascript'],
-      ['/style.css', 'style.css', 'text/css'],
-      ['/favicon.svg', 'favicon.svg', 'image/svg+xml'],
-    ]) {
-      assets[path] = {body: await readFile(new URL(`../web/${file}`, import.meta.url), 'utf8'), type: `${type}; charset=utf-8`};
-    }
-    const response = await createHandler(snapshot, assets)(new Request(`http://localhost${req.url}`, {method: req.method}));
-    res.writeHead(response.status, Object.fromEntries(response.headers)); res.end(Buffer.from(await response.arrayBuffer()));
-  } catch (e) {console.error(e); res.writeHead(500); res.end('Server error');}
+    const request = new Request('http://' + req.headers.host + req.url, {method:req.method, headers:req.headers});
+    const response = await createHandler(snapshot, await loadAssets())(request, env);
+    const headers = Object.fromEntries(response.headers);
+    if (headers['set-cookie']) headers['set-cookie'] = response.headers.getSetCookie();
+    res.writeHead(response.status, headers);
+    res.end(Buffer.from(await response.arrayBuffer()));
+  } catch { res.writeHead(500); res.end('Server error'); }
 });
-server.listen(Number(process.env.PORT || 4173), '127.0.0.1', () => console.log('Local: http://127.0.0.1:4173'));
+server.listen(port, '127.0.0.1', () => console.log('Local: ' + origin));

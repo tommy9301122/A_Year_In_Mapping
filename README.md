@@ -18,6 +18,14 @@ npm run dev
 
 包含真正取得的 **2026-01-01 至 2026-11-18 預覽快照**：24,168 個難度、6,547 個不重複圖集。網站預設 osu!standard + Ranked，數字隨篩選改變。此快照不是全年數據，最後一天僅涵蓋擷取時已公布內容，頁面有明確標記。
 
+## osu! 登入與年度回顧
+
+在統計頁右上角選擇 **Log in with osu!**，同意後會進入卡片回顧。年度數據使用整份快照的四模式 Ranked 圖集，不受統計頁篩選影響。個人卡依 osu! 帳號 ID 與主創 ID 配對，包含主辦圖集數、圖集中所有難度、累計遊玩數，以及收藏最多的圖集。一般玩家可看社群回顧。最後的卡片可截圖、下載 PNG 並附到 X 草稿。選擇 **Finish review** 會回到統計頁。
+
+在 [osu! 帳號設定](https://osu.ppy.sh/home/account/edit) 的 OAuth 應用程式登記完整回呼網址。正式站為 `https://osu-ayim.com/auth/osu/callback`。在 Sites 或 Worker 的執行環境設定 `OSU_CLIENT_ID`、`OSU_CLIENT_SECRET` 及 `OSU_REDIRECT_URI`，其中 Secret 只存在伺服器。本機可依 `.env.example` 建立 `.env`，使用對應本機回呼的 OAuth client，並以 `node --env-file=.env scripts/dev.mjs` 啟動（Node.js 20.6+）。
+
+登入只要求 `identify`，取得帳號 ID 與名稱後即丟棄 OAuth token。登入狀態使用有效期七天的簽章 HttpOnly cookie，可從統計頁右上角登出。未設定登入時，`/recap` 仍可瀏覽社群回顧。
+
 ## 年底一次性發佈
 
 日期採 UTC。完整年度需在 **2027-01-01 00:00 UTC（台北 08:00）之後**執行。12/31 當天擷取只能作為截至當時的預覽。收藏與遊玩是抓取時累計值，API 無法還原精確的歷史年底計數。
@@ -45,10 +53,10 @@ osu! API → ayim_pipeline.py → CSV + manifest
 ```
 
 - Python：原始資料、作者與新人分類；詳見 [PIPELINE.md](PIPELINE.md)。
-- 後端：Cloudflare Worker 相容的 ES module，執行篩選與聚合；唯讀，無管理端點，API 憑證不進網站。
+- 後端使用 Cloudflare Worker 相容的 ES module 執行篩選、聚合及 osu! 登入。資料快照唯讀。
 - 前端：原生 HTML／CSS／JavaScript，無 CDN 腳本依賴；封面與頭像由 osu! 圖片服務提供。
 - `npm run build`：快照、靜態檔與後端合併為 `dist/server/index.js`，可透過 Sites 部署。
-- 自行託管：在自己的 Cloudflare 帳號登入後，用 `npx wrangler deploy` 部署 `wrangler.jsonc` 指定的 Worker（需另安裝 Wrangler）。無資料庫或執行時金鑰。部署後檢查 `/api/health`。
+- 自行託管可用 `npx wrangler deploy` 部署 `wrangler.jsonc` 指定的 Worker（需另安裝 Wrangler）。啟用登入需要上述三個執行環境設定。部署後檢查 `/api/health` 與 `/api/session`。
 
 ### API
 
