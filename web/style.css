@@ -56,10 +56,10 @@ h2 { font-size: 21px; margin: 0 0 18px; }
 h3 { font-size: 17px; margin: 0 0 18px; }
 h2::before, h3::before { content: ""; flex: none; width: 4px; height: 17px; background: var(--accent); border-radius: 4px; }
 .metrics { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 12px; margin-bottom: 28px; }
-.metric { position: relative; overflow: hidden; min-width: 0; padding: 20px 16px; border-radius: 9px; background: linear-gradient(135deg,#303846,#252c35); border: 1px solid #ffffff08; border-bottom: 3px solid #627b9d; box-shadow: 0 5px 14px #0002; }
+.metric { position: relative; container-type: inline-size; overflow: hidden; min-width: 0; padding: 20px 16px; border-radius: 9px; background: linear-gradient(135deg,#303846,#252c35); border: 1px solid #ffffff08; border-bottom: 3px solid #627b9d; box-shadow: 0 5px 14px #0002; }
 .metric::after { content: ""; position: absolute; right: -12px; top: -16px; width: 65px; height: 65px; border: 12px solid #ffffff03; border-radius: 50%; }
 .metric p { margin: 0 0 8px; color: var(--muted); font-size: 11px; }
-.metric strong { display: block; font-size: clamp(21px,2.2vw,29px); font-weight: 650; line-height: 1.2; letter-spacing: -.8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.metric strong { display: block; font-size: min(24px,17cqi); font-weight: 650; line-height: 1.2; letter-spacing: -.8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .metric:first-child { background: linear-gradient(130deg,#573449,#302c3c); border-bottom-color: var(--accent); }
 .metric:first-child strong { color: #ff9dcc; }
 .metric:nth-child(4) { border-bottom-color: #a5d689; }
@@ -121,7 +121,6 @@ footer a { margin-left: 3px; }
 }
 @media(max-width:1100px) {
   .metrics { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .metric strong { font-size: 28px; }
   .distribution { gap: 16px; }
   .donut { width: 135px; height: 135px; }
   .donut>div { width: 103px; height: 103px; }
@@ -148,7 +147,6 @@ footer a { margin-left: 3px; }
   .filters .check { flex: 1; min-width: 0; }
   .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
   .metric { padding: 17px 14px; }
-  .metric strong { font-size: 25px; }
   .split { grid-template-columns: minmax(0,1fr); gap: 0; }
   .panel { margin-bottom: 20px; padding: 16px 12px; }
   .distribution { gap: 22px; padding: 14px 4px; }
